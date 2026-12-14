@@ -1,5 +1,6 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { PdfPanel } from "./client/panel";
+import { TranslationSidebar } from "./client/translation-sidebar";
 import { releaseRuntime } from "./client/runtime-release";
 
 export default function contribute(client: PluginClientContext) {
@@ -10,7 +11,13 @@ export default function contribute(client: PluginClientContext) {
     files: { extensions: ["pdf"] },
     Component: PdfPanel,
   });
+  const removeTranslation = client.addSidebarHeaderItem({
+    id: "translation",
+    title: "中英翻译",
+    Component: TranslationSidebar,
+  });
   return () => {
+    removeTranslation();
     removePanel();
     releaseRuntime();
   };

@@ -1,8 +1,8 @@
 {
   "name": "paseo-pdfjs-translate",
   "private": true,
-  "version": "0.1.0",
-  "description": "Read PDFs in Paseo and translate selected text into Simplified Chinese in a popup.",
+  "version": "0.2.0",
+  "description": "Read PDFs, translate selected text, and translate English and Chinese from a sidebar box.",
   "license": "MIT",
   "type": "module",
   "files": [

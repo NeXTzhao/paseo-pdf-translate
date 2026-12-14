@@ -9,6 +9,18 @@ export const translateSelection = defineRpc({
   output: z.object({ translation: z.string() }),
 });
 
+export const translationTargets = ["zh-CN", "en"] as const;
+export type TranslationTarget = (typeof translationTargets)[number];
+
+export const translateText = defineRpc({
+  name: "pdfjs.translate.text",
+  input: z.object({
+    text: z.string().trim().min(1).max(MAX_SELECTION_LENGTH),
+    target: z.enum(translationTargets),
+  }),
+  output: z.object({ translation: z.string() }),
+});
+
 export const RUNTIME_PARTS = ["pdf", "viewer", "worker", "css"] as const;
 export type RuntimePart = (typeof RUNTIME_PARTS)[number];
 

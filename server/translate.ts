@@ -1,8 +1,13 @@
-/** Google’s public web endpoint. The caller controls when selected text is sent. */
-export async function translateToChinese(text: string): Promise<string> {
-  const url = new URL("https://translate.googleapis.com/translate_a/single");
+import type { TranslationTarget } from "../shared/rpc";
+
+/** Google’s public web endpoint. The caller controls when text is sent. */
+export async function translate(text: string, target: TranslationTarget): Promise<string> {
+  const url = new URL("https://translate.google.com.hk/translate_a/t");
   url.search = new URLSearchParams({
-    client: "gtx", sl: "auto", tl: "zh-CN", dt: "t", q: text,
+    client: "dict-chrome-ex",
+    sl: "auto",
+    tl: target,
+    q: text,
   }).toString();
 
   const controller = new AbortController();
@@ -14,13 +19,9 @@ export async function translateToChinese(text: string): Promise<string> {
     });
     if (!response.ok) throw new Error("Translation service returned an error");
     const body: unknown = await response.json();
-    if (!Array.isArray(body) || !Array.isArray(body[0])) {
-      throw new Error("Invalid translation response");
-    }
-    const translation = body[0]
-      .map((part: unknown) => Array.isArray(part) && typeof part[0] === "string" ? part[0] : "")
-      .join("")
-      .trim();
+    const result: unknown = Array.isArray(body) ? body[0] : undefined;
+    const translatedText: unknown = Array.isArray(result) ? result[0] : undefined;
+    const translation = typeof translatedText === "string" ? translatedText.trim() : "";
     if (!translation) throw new Error("Empty translation");
     return translation;
   } catch {

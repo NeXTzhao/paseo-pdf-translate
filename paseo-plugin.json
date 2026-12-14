@@ -1,11 +1,11 @@
 {
   "id": "pdfjs-translate",
   "name": "PDF viewer with selection translation",
-  "description": "Read PDFs in Paseo and translate selected text into Simplified Chinese in a popup.",
+  "description": "Read PDFs, translate selected text into Simplified Chinese, or translate English and Chinese from the sidebar.",
   "translations": {
     "zh-CN": {
       "name": "PDF 查看器（划词翻译）",
-      "description": "在 Paseo 中阅读 PDF，划选文字即可在原文旁显示简体中文译文。"
+      "description": "在 Paseo 阅读 PDF 并划词翻译，也可以从侧栏打开中英双向翻译框。"
     }
   },
   "requirements": {
